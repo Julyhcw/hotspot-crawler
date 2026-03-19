@@ -1,0 +1,82 @@
+{
+  "cache": {
+    "enabled": true,
+    "ttl_seconds": 300,
+    "cache_dir": "cache"
+  },
+  "output": {
+    "format": "markdown",
+    "output_dir": "output",
+    "filename_pattern": "hotspot_{timestamp}.md"
+  },
+  "platforms": {
+    "weibo": {
+      "enabled": true,
+      "name": "微博热搜",
+      "url": "https://weibo.com/ajax/side/hotSearch",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Referer": "https://weibo.com/"
+      },
+      "request_interval": 60,
+      "notes": "需要 Cookie，建议手动更新"
+    },
+    "zhihu": {
+      "enabled": true,
+      "name": "知乎热榜",
+      "url": "https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total?limit=50&desktop=true",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Referer": "https://www.zhihu.com/hot"
+      },
+      "request_interval": 300,
+      "notes": "API 较稳定，但频率过高会触发验证"
+    },
+    "baidu": {
+      "enabled": true,
+      "name": "百度热搜",
+      "url": "https://top.baidu.com/board?tab=realtime",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      },
+      "request_interval": 300,
+      "notes": "需要解析 JSON 数据，有反爬"
+    },
+    "douyin": {
+      "enabled": false,
+      "name": "抖音热点",
+      "url": "需要 API Key 或 Cookie",
+      "headers": {},
+      "request_interval": 600,
+      "notes": "需要 API Key 或登录 Cookie，反爬严格，建议手动获取"
+    },
+    "bilibili": {
+      "enabled": true,
+      "name": "B 站热门",
+      "url": "https://api.bilibili.com/x/web-interface/ranking/v2?rid=0&type=all&ps=50",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Referer": "https://www.bilibili.com/"
+      },
+      "request_interval": 300,
+      "notes": "API 相对稳定，需要 Cookie 获取完整数据"
+    },
+    "toutiao": {
+      "enabled": false,
+      "name": "今日头条",
+      "url": "需要 API Key",
+      "headers": {},
+      "request_interval": 600,
+      "notes": "需要 API Key，反爬非常严格"
+    }
+  },
+  "deduplication": {
+    "enabled": true,
+    "max_history": 1000,
+    "history_file": "cache/dedup_history.json"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "crawler.log"
+  }
+}
